@@ -36,19 +36,24 @@ sudo -u postgres createuser --pwprompt eazyhr      # type the DB password (you'l
 sudo -u postgres createdb --owner=eazyhr eazy_hr
 ```
 
-## 3. Copy the app to the server
+## 3. Get the code onto the server
 
-From **Windows** (PowerShell), copy the release archive:
-
-```powershell
-scp C:\Users\Gacheru\projects\AI\eazy-hr-release.tar.gz YOUR_USER@SERVER_IP:/tmp/
-```
-
-On the **server**:
+**Option A: from GitHub (recommended, makes updates a one-liner)**
 
 ```bash
-sudo mkdir -p /opt/eazy-hr
-sudo tar -xzf /tmp/eazy-hr-release.tar.gz -C /opt/eazy-hr
+sudo apt install -y git
+sudo git clone https://github.com/gachfixer/payroll.git /opt/eazy-hr
+```
+
+If the repository is private, GitHub asks for a username and a **personal access token** (not your password):
+create one at GitHub → Settings → Developer settings → Fine-grained tokens, with read access to this repo only.
+
+**Option B: release archive.** From Windows (PowerShell): `scp C:\Users\Gacheru\projects\AI\eazy-hr-release.tar.gz YOUR_USER@SERVER_IP:/tmp/`,
+then on the server: `sudo mkdir -p /opt/eazy-hr && sudo tar -xzf /tmp/eazy-hr-release.tar.gz -C /opt/eazy-hr`.
+
+Then create the server's own `.env` (it is never in GitHub or the archive):
+
+```bash
 sudo cp /opt/eazy-hr/.env.example /opt/eazy-hr/.env
 sudo nano /opt/eazy-hr/.env
 ```
@@ -143,12 +148,17 @@ Restore (into an empty `eazy_hr` database, so the tables belong to the app user)
 
 ## Updating to a new version
 
-Copy the new archive to `/tmp`, then:
+From GitHub (option A):
 
 ```bash
-sudo tar -xzf /tmp/eazy-hr-release.tar.gz -C /opt/eazy-hr     # .env on the server is kept
+sudo -u eazyhr git -C /opt/eazy-hr pull
 sudo bash /opt/eazy-hr/deploy/update.sh
 ```
+
+From an archive (option B): copy it to `/tmp`, then
+`sudo tar -xzf /tmp/eazy-hr-release.tar.gz -C /opt/eazy-hr && sudo bash /opt/eazy-hr/deploy/update.sh`.
+
+Either way the server's `.env` is kept.
 
 ## Optional: move your current Windows data instead of starting clean
 
