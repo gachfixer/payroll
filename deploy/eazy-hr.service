@@ -1,0 +1,29 @@
+# systemd unit for Eazy HR & Payroll.
+# Install:  sudo cp deploy/eazy-hr.service /etc/systemd/system/
+#           sudo systemctl daemon-reload && sudo systemctl enable --now eazy-hr
+# Assumes the app lives in /opt/eazy-hr and runs as the "eazyhr" system user.
+[Unit]
+Description=Eazy HR & Payroll (Next.js)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=eazyhr
+Group=eazyhr
+WorkingDirectory=/opt/eazy-hr
+Environment=NODE_ENV=production
+Environment=PORT=3000
+# Bind to localhost only: Nginx is the public entry point.
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=on-failure
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
