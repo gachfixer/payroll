@@ -85,7 +85,7 @@ sudo -u eazyhr npm run build
 sudo -u eazyhr npm run db:setup
 ```
 
-`db:setup` creates the tables, Kenyan public holidays (2026–2027), leave types, pay components,
+`db:setup` creates the tables, Kenyan public holidays (2026–2027; add later years under People → Public Holidays), leave types, pay components,
 statutory rates and your admin account. **No demo data.** Re-running it is harmless.
 
 ## 5. Run it as a service

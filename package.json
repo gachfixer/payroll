@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/lib/payroll/calc.test.ts",
+    "test": "node --test src/lib/payroll/calc.test.ts src/lib/holidays/kenya.test.ts",
     "db:reset": "node scripts/db-reset.ts",
     "db:set-demo-password": "node scripts/set-demo-password.ts",
     "db:setup": "node scripts/db-setup.ts"

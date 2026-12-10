@@ -3,6 +3,7 @@ import {
   Building2,
   CalendarCheck,
   CalendarDays,
+  CalendarHeart,
   CalendarRange,
   CircleUserRound,
   ClipboardCheck,
@@ -56,6 +57,7 @@ const SECTIONS: { title: string; items: RuledItem[] }[] = [
     items: [
       { label: "Employees", href: "/employees", icon: Users, perm: "employees.view" },
       { label: "Organisation", href: "/organisation", icon: Building2, perm: "org.manage" },
+      { label: "Public Holidays", href: "/holidays", icon: CalendarHeart, perm: "org.manage" },
       { label: "Attendance Register", href: "/attendance", icon: CalendarRange, perm: "attendance.manage" },
       { label: "Leave Management", href: "/leave", icon: CalendarDays, perm: "leave.configure" },
       { label: "Approvals", href: "/approvals", icon: ClipboardCheck, roles: ["manager", "admin"] },

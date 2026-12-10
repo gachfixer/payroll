@@ -79,5 +79,6 @@ Rates are effective-dated rows in `statutory_settings`, editable under **Payroll
 ## Attendance rules
 
 - A working day is Monday–Friday, not a holiday, and on or after the employee's `date_joined`. Approved leave days are excluded.
+- Public holidays are managed under **People → Public Holidays** (Admin and HR). "Add standard holidays" fills in Kenya's recurring holidays for any year, including Easter, and moves Sunday holidays to the next weekday; Eid al-Fitr and gazetted one-off days are added by hand. Changes do not alter approved or paid payslips.
 - Absent means a past working day with no record. Late means a check-in after `work_start + late_grace_minutes`. Early exit means a check-out before `work_end`.
 - Attendance rate = present days ÷ elapsed working days.
